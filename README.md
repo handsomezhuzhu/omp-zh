@@ -46,6 +46,8 @@ omp plugin uninstall omp-zh
 
 `omp plugin list` 应列出 `omp-zh@<版本>`；安装或升级后重启 Tern 或 omp 会话。
 
+词表更新走 `catalog/updates.json`（当前源为本仓库 `main` 分支）：已有安装运行 `/omp-zh update`，或等每天一次的后台检查，即可拿到新译文，不必重装插件。只有扩展代码或随包词表（`extensions/*.json`、`omp-zh.ts` 内的字典）变化时，才需要 `omp plugin upgrade omp-zh`。
+
 > 之前按旧方式复制到 `~/.omp/agent/extensions/` 的，请先把 `omp-zh.ts` 等文件移出该目录，否则同一扩展会加载两次。
 
 ### 手动复制（旧方式，离线可用）

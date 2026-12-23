@@ -59,7 +59,7 @@ export function parseLocaleUpdate(raw: string): LocaleUpdate | undefined {
 	return doc as LocaleUpdate;
 }
 
-const LOCALE_URL = "https://raw.githubusercontent.com/Luxingzhi0505/omp-zh/main/catalog/updates.json";
+const LOCALE_URL = "https://raw.githubusercontent.com/handsomezhuzhu/omp-zh/main/catalog/updates.json";
 const CHECK_INTERVAL = 24 * 60 * 60 * 1000;
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 let activeLocale: LocaleUpdate | undefined;
@@ -499,6 +499,24 @@ const COMMAND_ZH: Record<string, string> = {
 	"Toggle vibe mode (direct persistent fast/good worker sessions; read-only toolset)": "切换氛围模式（持久高速执行会话，只读工具集）",
 	"View and manage installed plugins": "查看与管理已装插件",
 	"View or modify the agent's todo list": "查看或修改待办",
+	"Dangerously allow the current model to call tools by writing them as text (saved per model)":
+		"危险：允许当前模型把工具调用写成文本（按模型保存）",
+	"Wizard for adding, editing, or deleting custom providers in the active models config":
+		"在当前模型配置中添加、编辑或删除自定义渠道的向导",
+	"Run Antigravity CLI non-interactively for coding tasks. Use when the user asks to delegate work to Antigravity.":
+		"非交互运行 Antigravity CLI 处理编码任务。用户要求把工作交给 Antigravity 时使用。",
+	"Run GitHub Copilot CLI non-interactively for coding tasks. Use when the user asks to delegate work to Copilot.":
+		"非交互运行 GitHub Copilot CLI 处理编码任务。用户要求把工作交给 Copilot 时使用。",
+	"Run Pi non-interactively for repository tasks. Use when the user asks to delegate analysis or implementation to Pi.":
+		"非交互运行 Pi 处理仓库任务。用户要求把分析或实现交给 Pi 时使用。",
+	"Run Qwen Code non-interactively for coding tasks. Use when the user asks to delegate work to Qwen Code.":
+		"非交互运行 Qwen Code 处理编码任务。用户要求把工作交给 Qwen Code 时使用。",
+	"Find and install agent skills when the user asks for a capability that may already exist as a skill.":
+		"当用户需要某项可能已有对应技能的能力时，查找并安装智能体技能。",
+	"Extract or edit a selection from xlsx, docx, pdf, or pptx into a new file; the source is never modified.":
+		"从 xlsx、docx、pdf 或 pptx 中提取或编辑所选内容并写入新文件；源文件不会被修改。",
+	"Create, edit, evaluate, and optimize skills, including benchmarking and description tuning for better triggering.":
+		"创建、编辑、评估并优化技能，包括基准测试和描述调优，以便更准确地触发。",
 };
 
 /** 输入框幽灵提示：只做整串精确匹配，语法型 hint 一律不动。 */

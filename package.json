@@ -1,6 +1,6 @@
 {
   "name": "omp-zh",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Runtime Simplified Chinese localization for oh-my-pi (omp): slash menu, settings panel, Tern native view. Installable as an omp plugin.",
   "license": "MIT",
   "type": "module",

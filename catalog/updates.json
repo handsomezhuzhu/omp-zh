@@ -1,10 +1,19 @@
 {
   "schema": 1,
-  "revision": 4,
+  "revision": 6,
   "translations": {
     "commands": {
       "Apply held context changes now (tools, MCP, skills, settings); breaks the prompt cache once": "立即应用暂缓的上下文变更（工具、MCP、技能、设置）；会使提示词缓存失效一次",
-      "Toggle precise mode (auto-continues when Jev detects cut corners)": "切换精确模式（Jev 检测到敷衍省事时自动继续）"
+      "Toggle precise mode (auto-continues when Jev detects cut corners)": "切换精确模式（Jev 检测到敷衍省事时自动继续）",
+      "Dangerously allow the current model to call tools by writing them as text (saved per model)": "危险：允许当前模型把工具调用写成文本（按模型保存）",
+      "Wizard for adding, editing, or deleting custom providers in the active models config": "在当前模型配置中添加、编辑或删除自定义渠道的向导",
+      "Run Antigravity CLI non-interactively for coding tasks. Use when the user asks to delegate work to Antigravity.": "非交互运行 Antigravity CLI 处理编码任务。用户要求把工作交给 Antigravity 时使用。",
+      "Run GitHub Copilot CLI non-interactively for coding tasks. Use when the user asks to delegate work to Copilot.": "非交互运行 GitHub Copilot CLI 处理编码任务。用户要求把工作交给 Copilot 时使用。",
+      "Run Pi non-interactively for repository tasks. Use when the user asks to delegate analysis or implementation to Pi.": "非交互运行 Pi 处理仓库任务。用户要求把分析或实现交给 Pi 时使用。",
+      "Run Qwen Code non-interactively for coding tasks. Use when the user asks to delegate work to Qwen Code.": "非交互运行 Qwen Code 处理编码任务。用户要求把工作交给 Qwen Code 时使用。",
+      "Find and install agent skills when the user asks for a capability that may already exist as a skill.": "当用户需要某项可能已有对应技能的能力时，查找并安装智能体技能。",
+      "Extract or edit a selection from xlsx, docx, pdf, or pptx into a new file; the source is never modified.": "从 xlsx、docx、pdf 或 pptx 中提取或编辑所选内容并写入新文件；源文件不会被修改。",
+      "Create, edit, evaluate, and optimize skills, including benchmarking and description tuning for better triggering.": "创建、编辑、评估并优化技能，包括基准测试和描述调优，以便更准确地触发。"
     },
     "settings": {
       "JSON object mapping model roles, model selectors (\"provider/model-id\"), or provider wildcards (\"provider/*\") to ordered fallback selectors, e.g. {\"default\":[\"openai/gpt-4o-mini\"],\"google/*\":[\"google-vertex/*\"]}. Model-oriented keys apply whenever that model/provider is active, regardless of role; a \"provider/*\" entry keeps the failing model's id and swaps the provider. An id-prefixed wildcard (\"openrouter/google/*\") re-prefixes the failing model's bare id (google/gemini-x -> openrouter/google/gemini-x) and, used as a key, matches only that provider's ids under the prefix. A fallback entry may carry an explicit thinking suffix (\"provider/model:low\", \":high\", \":max\", \":off\"); a bare entry inherits the failing turn's effort, and \"provider/*\" entries always inherit.": "JSON 对象，将模型角色、模型选择器（\"provider/model-id\"）或服务商通配符（\"provider/*\"）映射到按顺序使用的备用模型列表，例如 {\"default\":[\"openai/gpt-4o-mini\"],\"google/*\":[\"google-vertex/*\"]}。面向模型的键在对应模型或服务商启用时生效，与角色无关；\"provider/*\" 会保留失败模型的 ID，只更换服务商。带模型名前缀的通配符（\"openrouter/google/*\"）会为失败模型的裸 ID 重新加上前缀（如 google/gemini-x → openrouter/google/gemini-x）；用作键时，只匹配该前缀下属于该服务商的 ID。备用项可指定思考强度后缀（如 \"provider/model:low\"、\":high\"、\":max\"、\":off\"）；不带后缀的项继承失败轮次的强度，\"provider/*\" 始终继承。",
@@ -93,7 +102,12 @@
       "Turn time": "轮次耗时",
       "Turn tokens": "轮次 token数",
       "Usage Items": "用量项目",
-      "Usage Lines": "用量行"
+      "Usage Lines": "用量行",
+      "Mode → Folder → Branch → Pull request → Collab → Stream → Cost": "模式 → 文件夹 → 分支 → 拉取请求 → 协作 → 流式 → 成本",
+      "Request Status Delay": "请求状态延迟",
+      "Seconds a reply may show no progress before a line under it explains what its provider request is doing (waiting, retrying, or receiving no data)": "回复在这些秒数内没有进展后，其下方会用一行说明服务商请求当前在做什么（等待、重试或未收到数据）",
+      "Image and Audio Eviction Step": "图像与音频清理步长",
+      "When a conversation holds more images, image bytes or decoded audio than the provider accepts, drop the oldest ones in steps of this percent of the limit. Larger steps drop more at once but rewrite the cached prompt less often; 0 drops exactly what is over, which breaks the prompt cache on every new image or recording past the limit.": "当会话中的图像数量、图像字节或解码音频超过服务商上限时，按该上限的这个百分比为步长丢弃最旧的条目。步长越大一次丢弃越多，但重写缓存提示词的次数更少；0 表示只丢弃超出的部分，这会在每次新增图像或录音超限时破坏提示词缓存。"
     },
     "models": {},
     "agents": {},

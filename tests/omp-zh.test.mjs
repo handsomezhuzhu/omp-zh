@@ -358,7 +358,7 @@ assert.equal(thinking.p.items[0].facts.thinking, "high");
 assert.deepEqual(thinking.c[0].p.items, [{ k: "思考", v: "inherit" }]);
 
 const cache = join(home, ".omp", "agent", "cache", "omp-zh");
-const requestURL = "https://raw.githubusercontent.com/Luxingzhi0505/omp-zh/main/catalog/updates.json";
+const requestURL = "https://raw.githubusercontent.com/handsomezhuzhu/omp-zh/main/catalog/updates.json";
 const catalog = revision => JSON.stringify({ schema: 1, revision, translations: {
 	commands: { "New command description": "新增命令说明", "Plan: off": "不该覆盖" },
 	settings: { "New preference description": "新增设置说明", Screen: "不该覆盖" },
