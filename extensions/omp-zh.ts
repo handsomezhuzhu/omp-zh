@@ -992,6 +992,12 @@ function settingsExact(text: string): string {
 	return text;
 }
 
+/** 字典里登记为自身映射的条目：品牌名等有意保留原文，不计未命中。 */
+function settingsKept(text: string): boolean {
+	if (!settingsDict) loadSettingsDict();
+	return settingsDict !== undefined && settingsDict[text] === text;
+}
+
 const TEXT_FIELDS: Record<string, true> = {
 	label: true,
 	title: true,
@@ -1625,7 +1631,8 @@ export default function ompZh(pi: unknown): void {
 			if (cmd.startsWith("settings ")) {
 				const source = cmd.slice(9);
 				const hit = settingsExact(source);
-				ctx.ui?.notify?.(`[omp-zh] ${hit === source ? "未命中，回退英文" : "命中"}：${hit}`, "info");
+				const label = hit !== source ? "命中" : settingsKept(source) ? "保留英文" : "未命中，回退英文";
+				ctx.ui?.notify?.(`[omp-zh] ${label}：${hit}`, "info");
 				return;
 			}
 			if (cmd === "settings-misses") {
