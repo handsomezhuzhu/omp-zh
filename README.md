@@ -1,8 +1,8 @@
 # omp-zh
 
-**oh-my-pi（omp）19.4 的运行时简体中文扩展**：汉化 `/` 命令菜单、OMP 设置，以及 Tern 原生模型和智能体面板。
+**oh-my-pi（omp）的运行时简体中文插件**：汉化 `/` 命令菜单、OMP 设置，以及 Tern 原生模型和智能体面板。
 
-不需要 fork 或重新编译 omp。安装扩展及词表后，重启 omp 或 Tern 会话即可。
+不需要 fork 或重新编译 omp。安装插件及词表后，重启 omp 或 Tern 会话即可。
 
 ## 覆盖范围
 
@@ -18,7 +18,37 @@
 
 ## 安装
 
-### 手动（推荐）
+### 作为 omp 插件（推荐）
+
+```bash
+omp plugin install github:handsomezhuzhu/omp-zh
+```
+
+或在 Tern / omp 里通过 marketplace 安装：
+
+```text
+/marketplace add handsomezhuzhu/omp-zh
+/marketplace install omp-zh@omp-zh
+```
+
+本地开发时直接链接工作目录：
+
+```bash
+omp plugin link /path/to/omp-zh
+```
+
+插件通过 `package.json` 的 `omp.extensions` 声明入口，升级与卸载都走插件管理器：
+
+```bash
+omp plugin upgrade omp-zh        # 或：/marketplace upgrade omp-zh@omp-zh
+omp plugin uninstall omp-zh
+```
+
+`omp plugin list` 应列出 `omp-zh@<版本>`；安装或升级后重启 Tern 或 omp 会话。
+
+> 之前按旧方式复制到 `~/.omp/agent/extensions/` 的，请先把 `omp-zh.ts` 等文件移出该目录，否则同一扩展会加载两次。
+
+### 手动复制（旧方式，离线可用）
 
 把以下文件复制到 `~/.omp/agent/extensions/`：
 
@@ -60,8 +90,10 @@ macOS / Linux / Git Bash：
 应看到类似：
 
 ```text
-[omp-zh] on · 命令 252 条 · 设置 2696 条 · 设置 patch 2 个 · provider 包装 1 次 · 未命中 0 条 · 设置未命中 0 条
+[omp-zh] on · 命令 264 条 · 设置 2941 条 · 设置 patch 2 个 · provider 包装 1 次 · 未命中 0 条 · 设置未命中 0 条
 ```
+
+具体条数随 omp 版本变化。
 
 - `provider 包装 0 次`：当前是 RPC / print 模式，没有补全 UI；
 - `设置 patch 2 个`：设置面板的两个 patch 点已挂上。
@@ -91,14 +123,20 @@ macOS / Linux / Git Bash：
 
 ## 兼容性
 
-- 主要针对 **omp 19.4.0**、Tern 0.9.40 验证。
+- 主要针对 **omp 19.4–19.8**（实测 19.8.11）、Tern 0.9.40 验证。
 - omp 更新可能改动 `pi-tui` 内部路径或设置节点结构；扩展会静默跳过失效 patch，保留未翻译原文。
 - 设置面板依赖两个内部子路径；如果未来版本移除它们，设置面板会回退英文，但斜杠菜单仍可用。
 - 扩展以进程内代码运行，拥有与 omp 相同的文件权限。请阅读源码后再安装。
 
 ## 卸载
 
-删除 `~/.omp/agent/extensions/` 下的：
+插件安装：
+
+```bash
+omp plugin uninstall omp-zh
+```
+
+手动复制安装的，删除 `~/.omp/agent/extensions/` 下的：
 
 ```text
 omp-zh.ts
@@ -120,7 +158,12 @@ npm ci
 npm test
 ```
 
-测试会使用临时 HOME，不会写入真实扩展目录。
+测试会使用临时 HOME，不会写入真实扩展目录。验证插件加载：
+
+```bash
+omp plugin link .
+printf '%s\n' '{"id":"p","type":"prompt","message":"/omp-zh"}' | omp --mode rpc | grep omp-zh
+```
 
 ## 跟进 omp 新版本
 

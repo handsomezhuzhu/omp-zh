@@ -1,5 +1,12 @@
 $ErrorActionPreference = "Stop"
 
+if (Get-Command omp -ErrorAction SilentlyContinue) {
+    $plugin = & omp plugin list 2>$null | Select-String -SimpleMatch "omp-zh@"
+    if ($plugin) {
+        throw "omp-zh is already installed as an omp plugin; copying it to agent/extensions would load it twice. Run 'omp plugin uninstall omp-zh' first, or keep using the plugin."
+    }
+}
+
 $root = Split-Path -Parent $PSScriptRoot
 $src = Join-Path $root "extensions"
 $homeDir = if ($env:HOME) { $env:HOME } elseif ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }

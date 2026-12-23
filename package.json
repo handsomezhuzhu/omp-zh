@@ -1,13 +1,26 @@
 {
   "name": "omp-zh",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Runtime Simplified Chinese localization for oh-my-pi (omp) 19.4: slash menu, settings panel, Tern native view.",
+  "version": "0.2.0",
+  "description": "Runtime Simplified Chinese localization for oh-my-pi (omp): slash menu, settings panel, Tern native view. Installable as an omp plugin.",
   "license": "MIT",
   "type": "module",
+  "keywords": [
+    "omp-plugin",
+    "oh-my-pi",
+    "omp",
+    "tern",
+    "localization",
+    "zh-CN",
+    "chinese"
+  ],
+  "omp": {
+    "extensions": [
+      "extensions/omp-zh.ts"
+    ]
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Luxingzhi0505/omp-zh.git"
+    "url": "https://github.com/handsomezhuzhu/omp-zh.git"
   },
   "engines": {
     "node": ">=24"

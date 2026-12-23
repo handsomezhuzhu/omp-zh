@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if command -v omp >/dev/null 2>&1 && omp plugin list 2>/dev/null | grep -q 'omp-zh@'; then
+  echo "omp-zh is already installed as an omp plugin; copying it to agent/extensions would load it twice." >&2
+  echo "Run 'omp plugin uninstall omp-zh' first, or keep using the plugin." >&2
+  exit 1
+fi
+
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 src="$root/extensions"
 agent="${HOME}/.omp/agent"

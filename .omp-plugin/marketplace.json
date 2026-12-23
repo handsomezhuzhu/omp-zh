@@ -1,0 +1,27 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "omp-zh",
+  "owner": {
+    "name": "handsomezhuzhu"
+  },
+  "metadata": {
+    "description": "oh-my-pi（omp）简体中文汉化插件：斜杠命令菜单、设置面板与 Tern 原生界面。"
+  },
+  "plugins": [
+    {
+      "name": "omp-zh",
+      "source": "./",
+      "description": "运行时简体中文汉化：斜杠命令菜单、设置面板、Tern 原生模型/智能体/用量面板。不 fork、不重编译 omp。",
+      "category": "localization",
+      "homepage": "https://github.com/handsomezhuzhu/omp-zh",
+      "repository": "https://github.com/handsomezhuzhu/omp-zh",
+      "license": "MIT",
+      "keywords": [
+        "omp-plugin",
+        "oh-my-pi",
+        "localization",
+        "zh-CN"
+      ]
+    }
+  ]
+}
